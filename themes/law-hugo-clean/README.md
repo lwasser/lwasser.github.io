@@ -1,4 +1,7 @@
-# Clean Hugo Theme
+# law-hugo-clean
+
+This site's copy of the [clean-hugo](https://github.com/lwasser/clean-hugo)
+theme. The original README follows.
 
 A clean, modern Hugo theme built with Hugo + vanilla SCSS that gives you a
 responsive, mobile-first website that's easy to customize. Whether you're

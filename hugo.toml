@@ -1,7 +1,7 @@
 baseURL = 'https://leahwasser.com/'
 languageCode = 'en-us'
 title = 'Leah A Wasser'
-theme = 'clean-hugo'
+theme = 'law-hugo-clean'
 
 # Socials
 [params.social]

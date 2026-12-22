@@ -1,4 +1,4 @@
-name = "clean-hugo"
+name = "law-hugo-clean"
 license = "BSD-3-Clause"
 licenselink = "https://github.com/lwasser/clean-hugo/blob/main/LICENSE"
 description = "A clean, modern Hugo theme with configurable colors and optional gallery feature"

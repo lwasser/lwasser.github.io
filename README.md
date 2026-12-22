@@ -39,12 +39,13 @@ Your site will be available at `http://localhost:1313`
 
 ## Theme
 
-This site uses a copy of the [clean-hugo](https://github.com/lwasser/clean-hugo)
-theme, stored as regular files in `themes/clean-hugo/`. It is part of this
+This site uses the `law-hugo-clean` theme, a copy of
+[clean-hugo](https://github.com/lwasser/clean-hugo) stored as regular files in
+`themes/law-hugo-clean/`. It is part of this
 repository, so a normal `git clone` includes it and the build uses exactly
 what is committed.
 
-To change the theme, edit the files in `themes/clean-hugo/` and commit them
+To change the theme, edit the files in `themes/law-hugo-clean/` and commit them
 with the rest of the site. Changes here do not flow back to the clean-hugo
 repository; copy them over by hand if you want them there too.
 
