@@ -196,3 +196,13 @@
 @mixin mobile-safe-padding($padding: 1rem) {
   padding: max($padding, env(safe-area-inset-top)) max($padding, env(safe-area-inset-right)) max($padding, env(safe-area-inset-bottom)) max($padding, env(safe-area-inset-left));
 }
+
+/* Blog gradient - posts without a header image. Set blogGradientFrom and
+   blogGradientTo in hugo.toml; falls back to primary and primaryDark. */
+@mixin blog-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-blog-gradient-from, var(--color-primary)) 0%,
+    var(--color-blog-gradient-to, var(--color-primary-dark)) 100%
+  );
+}

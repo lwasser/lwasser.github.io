@@ -20,22 +20,7 @@
       <img src="{{ $img.src }}" alt="{{ $img.alt }}" loading="lazy" />
     </figure>
     {{ else }}
-    {{/* Get gradient colors based on category - map categories to color pairs */}}
-    {{ $gradientColors := dict
-      "Open Education" (dict "from" "#71B3B5" "to" "#2E6060")
-      "Open Science" (dict "from" "#EDB88B" "to" "#D6A570")
-      "Community" (dict "from" "#AC87A0" "to" "#8B6A8F")
-      "Science Communication" (dict "from" "#71B3B5" "to" "#5A9A9C")
-      "Tutorial" (dict "from" "#71B3B5" "to" "#5A9A9C")
-      "Gardening" (dict "from" "#22C55E" "to" "#16A34A")
-      "Images" (dict "from" "#3B82F6" "to" "#2563EB")
-    }}
-    {{ $defaultColors := dict "from" "#71B3B5" "to" "#2E6060" }}
-    {{ $colors := $defaultColors }}
-    {{ if $postCategory }}
-      {{ $colors = index $gradientColors $postCategory | default $defaultColors }}
-    {{ end }}
-    <div class="card--blog__image-placeholder" style="background: linear-gradient(135deg, {{ $colors.from }} 0%, {{ $colors.to }} 100%);"></div>
+    <div class="card--blog__image-placeholder" aria-hidden="true"></div>
     {{ end }}
     <div>
       {{ if $postCategory }}

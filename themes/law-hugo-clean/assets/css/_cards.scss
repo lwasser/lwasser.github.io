@@ -230,6 +230,10 @@
     margin: 0;
   }
 
+  .card--blog__image-placeholder {
+    @include blog-gradient;
+  }
+
   .card--blog__image img {
     width: 100%;
     height: 100%;

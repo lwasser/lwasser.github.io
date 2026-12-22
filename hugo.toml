@@ -75,6 +75,8 @@ params.licenseURL = "/license"
 
     # Home page "Recent Thoughts" section (cards stay gray900)
     blogHighlight = "#23141F"
+    blogGradientFrom = "#7D4565"  # Posts without a header image (white title 7.2:1)
+    blogGradientTo = "#523549"
 
     footerBg = "#392533"       # Footer background (white text 14.1:1)
 
