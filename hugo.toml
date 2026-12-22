@@ -55,7 +55,9 @@ params.licenseURL = "/license"
     gray900 = "#2E1C2B"        # Headings and strong text (13.7:1 page, 10.3:1 card)
     gray700 = "#2E1C2B"        # Body text
     gray600 = "#523549"        # Secondary text: dates, meta (9.2:1 page, 6.9:1 card)
+    gray100 = "#E7D9D1"        # Hover backgrounds (docs table of contents)
     gray200 = "#D9CDC9"        # Borders, kept restrained
+    gray500 = "#634259"        # Muted text (docs sub-items, 7.4:1 page)
     neutral = "#634259"        # Icons, dividers, neutral buttons (7.4:1 page)
 
     # Actions
@@ -74,8 +76,15 @@ params.licenseURL = "/license"
     # Home page "Recent Thoughts" section (cards stay gray900)
     blogHighlight = "#23141F"
 
-    # Not read by the theme
-    footerBg = "#115E59"       # Footer is heroBg mixed with black
+    footerBg = "#392533"       # Footer background (white text 14.1:1)
+
+    # Callout boxes (admonition shortcode). Text is mixed from these, so they
+    # must be dark: light palette colors fail (#CDA0A8 2.6:1, #D9CDC9 1.9:1).
+    "admonition-info" = "#7D4565"     # text 7.3:1
+    "admonition-success" = "#634259"  # text 8.5:1
+    "admonition-warning" = "#523549"  # text 10.3:1
+    "admonition-danger" = "#2E1C2B"   # text 14.2:1
+    "admonition-note" = "#634259"     # text 8.5:1 (same as success)
 
 # Gallery configuration
 [params.gallery]

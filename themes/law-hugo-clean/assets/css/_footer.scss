@@ -1,7 +1,10 @@
 .site-footer {
   padding-top: 2.5rem;
   padding-bottom: 2.5rem;
-  background-color: color-mix(in srgb, var(--color-hero-bg, var(--color-primary-dark)) 70%, black);
+  background-color: var(
+    --color-footer-bg,
+    color-mix(in srgb, var(--color-hero-bg, var(--color-primary-dark)) 70%, black)
+  );
 
   > .container {
     max-width: 80rem;
