@@ -116,6 +116,29 @@
   }
 }
 
+/* Highlight button - light highlight color with a dark label */
+.btn--highlight {
+  background-color: var(--color-secondary);
+  color: var(--color-gray-900);
+
+  &:hover {
+    opacity: 0.9;
+    color: var(--color-gray-900);
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 2px var(--color-gray-900),
+      0 0 0 4px var(--color-secondary);
+  }
+}
+
+/* Pill shape - fully rounded ends, works with any variant */
+.btn--pill {
+  border-radius: $radius-full;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}
+
 /* ============================================
    Button Sizes
    ============================================ */

@@ -1,0 +1,206 @@
+/**
+ * Story sections: full-width colored bands for scrolling story pages.
+ * Markup: layouts/shortcodes/story-section.html, story-stats.html and
+ * story-posts.html. Fade-in: static/js/story-reveal.js.
+ */
+
+$story-text-width: 47.5rem;   /* 760px */
+$story-wide-width: 67.5rem;   /* 1080px */
+$story-heading-font: 'Sora', 'Inter', 'ui-sans-serif', 'system-ui',
+  sans-serif;
+
+/* Smooth scrolling for "jump to section" links on story pages */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.story-section) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The first story band sits directly under the banner */
+.hero:has(+ .story-section) {
+  margin-bottom: 0;
+}
+
+.story-section {
+  padding: clamp(4rem, 10vw, 7.5rem) $fluid-container-padding;
+  background-color: var(--color-gray-50);
+  color: var(--color-gray-900);
+  font-size: 1.125rem;
+  line-height: 1.6;
+
+  @media (min-width: $breakpoint-md) {
+    font-size: 1.25rem;
+  }
+
+  /* Text inherits the band's size and color so dark bands stay legible */
+  p,
+  ul,
+  ol,
+  li,
+  strong {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    margin: 0;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    color: inherit;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    max-width: $story-text-width;
+    margin: 0 auto;
+
+    &--wide {
+      max-width: $story-wide-width;
+    }
+
+    /* Plain markdown lists: a divided list with no bullets */
+    > ul:not([class]) {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      list-style: none;
+      margin: 0;
+      padding: 1.5rem 0 0;
+      border-top: 2px solid currentColor;
+    }
+  }
+
+  /* Nested so it outranks the inherited p color above */
+  & &__label {
+    font-weight: 600;
+    color: var(--color-link);
+  }
+
+  /* Background modifiers */
+  &--blush {
+    background-color: var(--color-primary-light);
+  }
+
+  &--rose {
+    background-color: var(--color-secondary);
+
+    /* Link and label colors are too low contrast on rose */
+    .story-section__label,
+    a:not(.btn) {
+      color: inherit;
+    }
+  }
+
+  &--dark {
+    background-color: var(--color-accent);
+    color: var(--color-hero-text);
+
+    .story-section__label {
+      color: var(--color-secondary);
+    }
+
+    a:not(.btn) {
+      color: var(--color-link-on-dark);
+    }
+  }
+}
+
+/* Large stat numbers with a label under each */
+.story-stats {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__number {
+    font-family: $story-heading-font;
+    font-size: clamp(3rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* A paragraph after the stats sits under a divider line */
+  + p {
+    align-self: stretch;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-secondary);
+  }
+}
+
+/* Cards that link to chosen posts */
+.story-posts {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  a {
+    display: block;
+    height: 100%;
+    padding: 1.75rem;
+    border-radius: $radius-lg;
+    background-color: var(--color-white);
+    color: var(--color-link);
+    font-family: $story-heading-font;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: underline;
+    transition: box-shadow $transition-base ease;
+
+    &:hover {
+      color: var(--color-link-hover);
+      box-shadow: $shadow-md;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}
+
+/* Fade-in: the script adds .story-reveal to <html> and .is-visible to
+   each section as it scrolls into view. */
+.story-reveal .story-section {
+  .story-section__inner > * {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  @for $i from 2 through 6 {
+    .story-section__inner > :nth-child(#{$i}) {
+      transition-delay: ($i - 1) * 0.08s;
+    }
+  }
+
+  &.is-visible .story-section__inner > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .story-reveal .story-section .story-section__inner > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

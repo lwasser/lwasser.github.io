@@ -1,0 +1,31 @@
+{{/*
+  Shared markup for the story-section, story-stats and story-posts
+  shortcodes. Story buttons are always pill shaped.
+
+  Takes a dict:
+    * id: anchor id (optional)
+    * background: cream (default), blush, rose or dark
+    * width: text (default, 760px) or wide (1080px)
+    * label: small text above the heading (optional)
+    * content: rendered HTML for the section body
+    * button: dict with text, url and variant (optional)
+*/}}
+{{- $bg := .background | default "cream" -}}
+{{- $width := .width | default "text" -}}
+<section{{ with .id }} id="{{ . }}"{{ end }}
+  class="story-section story-section--{{ $bg }}">
+  <div class="story-section__inner story-section__inner--{{ $width }}">
+    {{- with .label }}
+    <p class="story-section__label">{{ . }}</p>
+    {{- end }}
+    {{ .content }}
+    {{- with .button }}
+    <p>
+      <a href="{{ .url }}"
+        class="btn btn--{{ .variant | default "primary" }} btn--pill">
+        {{- .text -}}
+      </a>
+    </p>
+    {{- end }}
+  </div>
+</section>

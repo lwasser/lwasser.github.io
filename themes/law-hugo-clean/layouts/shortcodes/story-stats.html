@@ -1,0 +1,41 @@
+{{/*
+  Story stats: a dark story section with large numbers and a short label
+  under each. Stats come from the page's front matter. Markdown inside
+  the shortcode is shown under a divider line below the stats.
+
+  Front matter:
+    stats:
+      - number: "350+"
+        label: "contributors"
+
+  Usage:
+    {{< story-stats label="02 · The proof" >}}
+    Python Software Foundation Fellow (2025)
+    {{< /story-stats >}}
+
+  Parameters:
+    * id, label: as in story-section
+    * background: dark (default), cream, blush or rose
+*/}}
+{{- $stats := partial "inline/story-stats-list.html" .Page -}}
+{{- $note := .Page.RenderString (dict "display" "block") .Inner -}}
+{{ partial "story-section.html" (dict
+  "id" (.Get "id")
+  "background" (.Get "background" | default "dark")
+  "width" "wide"
+  "label" (.Get "label")
+  "content" (printf "%s\n%s" $stats $note | safeHTML)
+) }}
+
+{{- define "partials/inline/story-stats-list.html" -}}
+{{- with .Params.stats }}
+<ul class="story-stats">
+  {{- range . }}
+  <li>
+    <span class="story-stats__number">{{ .number }}</span>
+    <span>{{ .label }}</span>
+  </li>
+  {{- end }}
+</ul>
+{{- end }}
+{{- end -}}

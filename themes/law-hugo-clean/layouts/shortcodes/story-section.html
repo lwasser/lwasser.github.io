@@ -1,0 +1,41 @@
+{{/*
+  Story section: a full-width colored band for building a scrolling story
+  page. Its content fades in as it scrolls into view
+  (static/js/story-reveal.js, loaded only on pages that use story
+  shortcodes).
+
+  Usage:
+    {{< story-section id="today" label="01 · Today"
+      button="Visit pyOpenSci" button_url="https://www.pyopensci.org" >}}
+    ## Today, I run pyOpenSci.
+
+    Markdown content.
+    {{< /story-section >}}
+
+  Parameters:
+    * id: anchor id, so buttons and links can jump to the section
+    * background: cream (default), blush, rose or dark
+    * label: small text shown above the heading
+    * width: text (default, 760px) or wide (1080px)
+    * button, button_url: pill button text and link, shown last
+    * button_variant: primary (default), accent, highlight, secondary or
+      neutral
+
+  Other shortcodes can't be nested inside: their HTML would be run
+  through markdown and stripped. Use the button parameters instead.
+*/}}
+{{- $button := dict -}}
+{{- with .Get "button" }}
+  {{- $button = dict
+    "text" .
+    "url" ($.Get "button_url")
+    "variant" ($.Get "button_variant") -}}
+{{- end -}}
+{{ partial "story-section.html" (dict
+  "id" (.Get "id")
+  "background" (.Get "background")
+  "width" (.Get "width")
+  "label" (.Get "label")
+  "content" (.Page.RenderString (dict "display" "block") .Inner)
+  "button" $button
+) }}

@@ -1,0 +1,39 @@
+{{/*
+  Story posts: a story section with a heading and a row of links to the
+  newest posts in a section. Posts are picked automatically by date.
+
+  Usage:
+    {{< story-posts heading="From the blog" >}}
+
+  Parameters:
+    * heading: section heading (default "From the blog")
+    * section: content section to list (default "blog")
+    * count: number of posts to show (default 3)
+    * id, label: as in story-section
+    * background: cream (default), blush, rose or dark
+*/}}
+{{- $heading := .Get "heading" | default "From the blog" -}}
+{{- $section := .Get "section" | default "blog" -}}
+{{- $count := int (.Get "count" | default 3) -}}
+{{- $posts := where site.RegularPages "Section" $section -}}
+{{- $posts = first $count $posts.ByDate.Reverse -}}
+{{- $cards := "" -}}
+{{- with $posts -}}
+  {{- $items := slice -}}
+  {{- range . -}}
+    {{- $items = $items | append (printf "  <li><a href=\"%s\">%s</a></li>"
+      .RelPermalink (.Title | htmlEscape)) -}}
+  {{- end -}}
+  {{- $cards = printf "<ul class=\"story-posts\">\n%s\n</ul>"
+    (delimit $items "\n") -}}
+{{- else -}}
+  {{- warnf "story-posts: no pages found in section %q" $section -}}
+{{- end -}}
+{{ partial "story-section.html" (dict
+  "id" (.Get "id")
+  "background" (.Get "background")
+  "width" "wide"
+  "label" (.Get "label")
+  "content" (printf "<h2>%s</h2>\n%s" (htmlEscape $heading) $cards
+    | safeHTML)
+) }}

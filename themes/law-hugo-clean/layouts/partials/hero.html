@@ -48,6 +48,13 @@
         <h1 class="hero__title">{{ $title }}</h1>
         {{ with $subtitle }}<p class="hero__subtitle">{{ . }}</p>{{ end }}
         {{ with $excerpt }}<p class="hero__excerpt">{{ . }}</p>{{ end }}
+        {{/* Optional button, e.g. button: {text, url, variant, pill} */}}
+        {{ with $hero.button }}
+          <p class="hero__actions">
+            <a href="{{ .url }}" class="btn btn--{{ .variant | default "highlight" }}
+              {{- if .pill }} btn--pill{{ end }}">{{ .text }}</a>
+          </p>
+        {{ end }}
       </div>
 
     <!-- Right side circle with photo - only render if image exists -->
