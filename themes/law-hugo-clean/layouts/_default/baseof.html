@@ -163,6 +163,12 @@
   {{/* Navigation bar toggle JavaScript */}}
   <script src="{{ "js/navigation.js" | relURL }}" defer></script>
 
+  {{/* Story sections fade in on scroll; only loaded where they are used */}}
+  {{ if or (.HasShortcode "story-section") (.HasShortcode "story-stats")
+    (.HasShortcode "story-posts") }}
+    <script src="{{ "js/story-reveal.js" | relURL }}" defer></script>
+  {{ end }}
+
   {{ block "scripts" . }}{{ end }}
 </body>
 </html>
