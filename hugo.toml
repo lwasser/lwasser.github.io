@@ -71,8 +71,10 @@ params.licenseURL = "/license"
     accentLight = "#CDA0A8"
     heroImageBorder = "#CDA0A8" # Border around banner photos
 
+    # Home page "Recent Thoughts" section (cards stay gray900)
+    blogHighlight = "#23141F"
+
     # Not read by the theme
-    blogHighlight = "#111827"
     footerBg = "#115E59"       # Footer is heroBg mixed with black
 
 # Gallery configuration

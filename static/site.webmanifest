@@ -1,0 +1,20 @@
+{
+  "name": "Leah A. Wasser",
+  "short_name": "LAW",
+  "description": "Leah A. Wasser: open science, open source and community.",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#2E1C2B",
+  "background_color": "#F3EDE9",
+  "display": "standalone"
+}
