@@ -1,0 +1,59 @@
+{{ define "main" }}
+  <!-- Hero Banner with Title Overlay -->
+<header class="blog-post__header{{ if not .Params.image }} blog-post__header--no-image{{ end }}">
+    {{ $img := partial "get-image.html" (dict "image" .Params.image "fallbackAlt" .Title "page" .) }}
+    {{ if $img.exists }}
+    <img src="{{ $img.src }}" alt="{{ $img.alt }}" />
+    {{ end }}
+
+    <!-- Dark gradient overlay -->
+    <div></div>
+
+    <!-- Title and metadata overlaid on image -->
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Date.Format "Jan 2, 2006" }}{{ with .Params.category }} • {{ . }}{{ end }}</p>
+    </div>
+
+    <!-- Photo credit in bottom right -->
+    {{ if $img.credit }}
+    <div>
+      {{ $img.credit }}
+    </div>
+    {{ end }}
+  </header>
+<article class="content-container">
+
+
+
+  <!-- Excerpt below banner -->
+  {{ with .Params.excerpt }}
+  <div class="blog-post__excerpt">
+    <p>{{ . | markdownify }}</p>
+  </div>
+  {{ end }}
+
+  <!-- Main content -->
+  <div class="content-main">
+    {{ .Content }}
+
+    {{ partial "learn-more.html" . }}
+  </div>
+
+  <!-- Tags footer -->
+  <footer class="blog-post__tags">
+    {{ with .Params.tags }}Tags: {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ "/tags/" | relURL }}{{ urlize $t }}">{{ $t }}</a>{{ end }}{{ end }}
+  </footer>
+
+  <!-- Last modified date -->
+  {{ partial "last-modified.html" . }}
+</article>
+{{ end }}
+
+{{ define "scripts" }}
+  {{/* Load GLightbox only if masonry shortcode was used */}}
+  {{ if .Page.Scratch.Get "hasGallery" }}
+    {{ partial "glightbox-scripts.html" . }}
+  {{ end }}
+{{ end }}
+

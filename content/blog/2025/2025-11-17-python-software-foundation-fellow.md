@@ -2,7 +2,10 @@
 title: "On Being Named a PSF Fellow"
 date: 2025-11-17
 excerpt: "I recently was honored as a Python Software Foundation Fellow. I am humbled and honored by being nominated and receiving the award."
-image: /images/headers/south-boulder-peak-sunrise.png
+image:
+  src: "/images/headers/south-boulder-peak-sunrise.png"
+  alt: "A snowy South Boulder Peak at sunrise, Boulder, Colorado"
+  credit: "Photo by Leah Wasser"
 photo_credit_author: "Leah Wasser"
 photo_credit_description: "A Snowy South Boulder Peak @ Sunrise Boulder, CO"
 category: "Community"
