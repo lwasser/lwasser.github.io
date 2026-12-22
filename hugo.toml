@@ -72,3 +72,8 @@ params.licenseURL = "/license"
   url = "/plants/"
   weight = 2
 
+[[menu.main]]
+  name = "Fitness"
+  url = "/fitness/"
+  weight = 3
+
