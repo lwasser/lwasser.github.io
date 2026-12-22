@@ -7,8 +7,9 @@ hero:
   title: "I'm Leah 👋"
   subtitle: "Executive Director & Founder of pyOpenSci"
   excerpt: "I build inclusive global programs that harness the power of community to break down barriers in open science—so scientists can spend less time struggling and more time solving the world's greatest problems."
-  image: "/images/leah-headshot.webp"
-  alt: "Leah Wasser smiling, standing outdoors in front of a lake and trees"
+  image:
+    src: "/images/leah-headshot.webp"
+    alt: "Leah Wasser smiling, standing outdoors in front of a lake and trees"
 cards:
   - grid: "md:row-start-1 md:col-start-1"
     modifier: "card--white"

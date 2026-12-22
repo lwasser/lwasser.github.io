@@ -2,7 +2,10 @@
 title: "Python's Reproducibility Crisis: And How We Fixed It for Open Science Education"
 date: 2025-09-15
 excerpt: "What I learned building tested Python environments at scale—and how it shaped the way we teach open science at pyOpenSci today."
-image: /images/headers/norway-northern-lights.png
+image:
+  src: "/images/headers/norway-northern-lights.png"
+  alt: "Northern lights over Tromsø, Norway"
+  credit: "Photo by Leah Wasser"
 photo_credit_author: "Leah Wasser"
 photo_credit_description: "Northern lights--Tromsø, Norway"
 learn_more:

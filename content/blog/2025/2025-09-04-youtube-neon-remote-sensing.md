@@ -2,7 +2,10 @@
 title: "Using YouTube to Make Remote Sensing Data Accessible to Ecologists"
 date: 2025-09-05
 excerpt: "How I used YouTube to bridge the gap between traditional ecology and landscape scale ecological research at NEON."
-image: /images/headers/leah-lidar-header.png
+image:
+  src: "/images/headers/leah-lidar-header.png"
+  alt: "Illustration of trees on a hillside with dots showing where lidar points hit the canopy and ground"
+  credit: "Leah Wasser"
 photo_credit_author: "Leah Wasser"
 photo_credit_description: "Northern lights--Tromsø, Norway"
 category: "Science Communication"

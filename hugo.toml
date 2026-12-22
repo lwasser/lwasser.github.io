@@ -40,19 +40,40 @@ params.licenseURL = "/license"
 
   # Color customization (CSS variables)
   [params.theme.colors]
-    primary = "#71B3B5"        # Verdigris (teal/cyan)
-    primaryDark = "#2E6060"     # Darker verdigris
-    primaryLight = "#D6E3E3"   # Light verdigris background
-    secondary = "#EDB88B"      # Buff (warm peachy/tan)
-    accent = "#42213D"        # Dark purple
-    accentLight = "#AC87A0"    # Mountbatten pink
-    neutral = "#395E66"        # Dark slate gray
-    blogHighlight = "#111827"  # Blog highlight section background (RGB: 17, 24, 39)
-    link = "#2E6060"           # Link color on light backgrounds - using primaryDark for WCAG AA accessibility
-    linkOnDark = "#2DD4BF"     # Link color on dark backgrounds (RGB: 45, 212, 191) - lighter variant
-    linkHover = "#1F4345"      # Link hover color - darker variant for better contrast
-    footerBg = "#115E59"      # Footer background (RGB: 17, 94, 89)
-    featureCard = "#EBC1D3"    # Feature section card background (RGB: 235, 193, 211)
+    # Mauve palette. About 60% backgrounds, 30% text and structure,
+    # 10% accents. Contrast ratios are WCAG 2.
+
+    # Backgrounds
+    gray50 = "#F3EDE9"         # Page background (warm off-white)
+    white = "#D9CDC9"          # Cards, nav, alternating sections, button labels (4.7:1 on primary)
+    primaryLight = "#D9CDC9"   # Light section backgrounds
+    featureCard = "#D9CDC9"    # Feature cards
+    heroBg = "#523549"         # All banners; pages can override with hero.color
+    heroText = "#FFFFFF"       # Text on all banners (10.7:1 on heroBg, 15.9:1 on accent)
+
+    # Text and structure
+    gray900 = "#2E1C2B"        # Headings and strong text (13.7:1 page, 10.3:1 card)
+    gray700 = "#2E1C2B"        # Body text
+    gray600 = "#523549"        # Secondary text: dates, meta (9.2:1 page, 6.9:1 card)
+    gray200 = "#D9CDC9"        # Borders, kept restrained
+    neutral = "#634259"        # Icons, dividers, neutral buttons (7.4:1 page)
+
+    # Actions
+    primary = "#7D4565"        # Buttons and prominent links
+    primaryDark = "#634259"    # Button hover (label 5.5:1)
+    link = "#7D4565"           # Text links, underlined (6.2:1 page, 4.7:1 card)
+    linkHover = "#523549"      # Link hover
+    linkOnDark = "#E7D9D1"     # Links on dark backgrounds
+    accent = "#2E1C2B"         # Accent buttons, pull-up banner (label 10.3:1)
+
+    # Highlights (pair with gray900 text, 7.0:1)
+    secondary = "#CDA0A8"      # Badges, selected filters, highlights
+    accentLight = "#CDA0A8"
+    heroImageBorder = "#CDA0A8" # Border around banner photos
+
+    # Not read by the theme
+    blogHighlight = "#111827"
+    footerBg = "#115E59"       # Footer is heroBg mixed with black
 
 # Gallery configuration
 [params.gallery]
